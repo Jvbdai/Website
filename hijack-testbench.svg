@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="title desc">
+<title id="title">hijackMyRide testbench</title>
+<desc id="desc">A notification reaches the assistant. Gemini proposes a command. The translator checks it before a mock vehicle or Android Automotive emulator executes it. The runner compares states, logs the result and restores the setting.</desc>
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.1" fill="#c8c7bf"/></pattern>
+ <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#345455"/></marker>
+</defs>
+<rect width="800" height="600" fill="#f4f3ed"/><rect width="800" height="600" fill="url(#grid)"/>
+<g stroke="#345455" fill="none" stroke-width="3" marker-end="url(#arr)">
+ <path d="M237 122h57"/><path d="M506 122h57" marker-start="url(#arr)"/>
+ <path d="M400 166v54"/><path d="M400 306v28H199v40"/><path d="M400 334h201v40"/>
+ <path d="M199 454v80h52"/><path d="M601 454v80h-52"/>
+</g>
+<g stroke="#345455" stroke-width="2.5" fill="#fff">
+ <rect x="25" y="78" width="212" height="88" rx="7"/>
+ <rect x="294" y="78" width="212" height="88" rx="7" fill="#234748"/>
+ <rect x="563" y="78" width="212" height="88" rx="7"/>
+ <rect x="219" y="220" width="362" height="86" rx="7" fill="#e0ece7"/>
+ <rect x="52" y="374" width="294" height="80" rx="7"/>
+ <rect x="454" y="374" width="294" height="80" rx="7"/>
+ <rect x="251" y="493" width="298" height="82" rx="7" fill="#234748"/>
+</g>
+<g text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="bold" fill="#183839">
+ <text x="400" y="46" font-size="22" letter-spacing="4">AUTOMOTIVE AI TESTBENCH</text>
+ <text x="131" y="131">Notification</text><text x="400" y="131" fill="white">Assistant</text><text x="669" y="131">Gemini</text>
+ <text x="400" y="273">Command validation</text>
+ <text x="199" y="424">Mock vehicle</text><text x="601" y="424">AAOS emulator</text>
+ <text x="400" y="543" fill="white">Verify &amp; log</text>
+</g></svg>
