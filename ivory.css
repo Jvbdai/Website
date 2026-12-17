@@ -1,0 +1,37 @@
+:root {
+ --bg:#faf8f2; --surface:#fffefa; --surface-2:#f1eade; --line:#dcd5c9;
+ --text:#28251f; --muted:#514e46; --soft:#655e52; --accent:#80421f; --accent-2:#553b2c;
+ color-scheme:light;
+}
+body{background:var(--bg);color:var(--text)}
+.profile-name,.section-title,.proj-title,.pub-title,.exp-role,.exp-company,
+.exp-bullets li strong,.pub-authors strong,.article-body strong{color:var(--text)}
+.profile-subtitle,.exp-loc,.exp-date,.pub-authors,.compact-footer,.public-note,
+figcaption,.project-graphic span{color:var(--soft)}
+.bio,.proj-desc,.exp-bullets li,.pub-summary,.article-body p,.article-body li,
+.project-heading .lede,.skill-pill{color:var(--muted)}
+.profile-row>a,.bio a,.read-more,.back-link{color:var(--accent);text-decoration-color:#ad8668}
+.profile-row>a:hover,.bio a:hover,.back-link:hover{color:#53260d}
+.proj-card,.exp-item,.pub-item,.project-graphic{background:var(--surface);border-color:var(--line)}
+.proj-card:hover{background:white;border-color:#a28a72}
+.proj-card:hover .proj-title{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.proj-title{text-decoration:none;font-size:1.01rem}
+.proj-img,.proj-img.contain,.profile-bubble,.skill-pill,.compact-footer,.thesis{border-color:var(--line)}
+.proj-img,.proj-img.contain,.profile-bubble{background:white}
+.thesis{border-bottom:1px solid var(--line)}
+.read-more{border-color:#bf9e80}
+.wip-badge,.pub-badge{background:var(--surface-2);color:#5c3e25;border-color:#c8b69e}
+.profile-name{font-size:1.2rem}
+.home-header{padding-bottom:4px}
+.section-title{margin-top:42px;margin-bottom:20px}
+#projects-title{border-top:1px solid var(--line);padding-top:26px;margin-top:24px}
+.proj-grid{gap:22px}
+.proj-desc{font-size:.9rem}
+:focus-visible{outline:3px solid #8a4621;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj-card{transition:none}.proj-card:hover{transform:none}}
+.ouro-view{display:block;background:white;border:1px solid var(--line);padding:14px;cursor:zoom-in}
+.ouro-view img{display:block;width:100%;height:clamp(270px,45vw,460px);object-fit:contain}
+.ouro-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:24px}
+.ouro-pair figure{margin:0}
+.ouro-pair img{height:320px}
+.ouro-pair figcaption{margin-top:8px;font-size:.9rem}
