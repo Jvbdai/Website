@@ -6,24 +6,27 @@
   <title>Ouro Bot | Joshua Dai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
-</head>
+<link rel="stylesheet" href="../ivory.css"></head>
 <body>
   <main class="article-shell simple-project">
-    <nav class="article-nav"><a class="back-link" href="../index.html">← Back to selected work</a></nav>
-    <img class="project-lead contain" src="../Ouro%20Robot/Screenshot%202026-09-15%20150307.png" alt="Work-in-progress CAD concept for the Ouro Bot autonomous household robot">
-    <p class="caption">Current enclosure and tilting-head CAD concept. The mechanical and sensing architecture is still in development.</p>
+    <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav>
+    <a class="ouro-view" href="../Ouro%20Robot/angled.png"><img src="../Ouro%20Robot/angled.png" alt="Three-quarter view of Ouro Bot with the camera head above the drive assemblies"></a>
+   <p class="caption">Ouro Bot’s updated CAD model. Select any view to open the full-resolution drawing.</p>
     <header class="project-heading">
       <p class="eyebrow">Personal Robotics · Work in Progress</p>
       <h1>Ouro Bot</h1>
       <p class="lede">A compact tracked robot being developed to map an apartment, recognize household clutter, and alert the user when it finds something that needs attention.</p>
     </header>
     <article class="article-body">
-      <h2>Project direction</h2>
-      <p>Ouro Bot combines mobile robotics, computer vision, and mechanical packaging in one household platform. The current concept uses a tracked drivetrain and a tilting sensor head so the robot can move through indoor spaces and inspect its surroundings.</p>
-      <h2>Planned architecture</h2>
+      <h2>Mechanical design</h2>
+   <p>The camera sits in a wide head that tilts independently of the chassis. A hinged panel at the rear gives access to the electronics without removing the head.</p>
+   <div class="ouro-pair">
+    <figure><a class="ouro-view" href="../Ouro%20Robot/front.png"><img src="../Ouro%20Robot/front.png" alt="Front view showing the camera and pivot joint"></a><figcaption>Front · Camera and tilt joint</figcaption></figure>
+    <figure><a class="ouro-view" href="../Ouro%20Robot/rear.png"><img src="../Ouro%20Robot/rear.png" alt="Rear view showing the hinged access panel and motor positions"></a><figcaption>Rear · Access panel and motors</figcaption></figure>
+   </div><h2>Planned architecture</h2>
       <p>A 2D LiDAR will support SLAM-based mapping while a Raspberry Pi and Pi Camera run the visual detection pipeline. The enclosure is being modeled alongside the drivetrain, compute, power, and sensing bill of materials to surface interface problems before assembly.</p>
       <h2>Next build milestone</h2>
-      <p>The image above represents an early mechanical direction rather than a finished robot. The next iteration will finalize subsystem interfaces, assemble the drivetrain, and test mapping and object detection on real household scenes.</p>
+      <p>The next iteration will finalize subsystem interfaces, assemble the drivetrain, and test mapping and object detection on real household scenes.</p>
       <section class="skills-tested" aria-labelledby="ouro-skills">
         <h2 id="ouro-skills">Skills tested</h2>
         <div class="skill-list"><span class="skill-pill">Mobile robotics</span><span class="skill-pill">Mechanical CAD</span><span class="skill-pill">SLAM</span><span class="skill-pill">2D LiDAR</span><span class="skill-pill">Computer vision</span><span class="skill-pill">Raspberry Pi</span><span class="skill-pill">System architecture</span></div>

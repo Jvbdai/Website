@@ -2,33 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Residual TD3 control over a frozen SmolVLA policy in RoboCasa, starting with CloseFridge and validated integration checks.">
-  <title>VLA-RL — Residual Robot Learning | Joshua Dai</title>
+  
+  <title>VLA + RL | Joshua Dai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
-</head>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
+<style>
+ .article-body,.project-heading{max-width:680px}.article-body p,.project-heading .lede{line-height:1.75;font-size:1.05rem;color:#c6cdd4}
+ .article-body strong{color:white}.article-body h2{margin:32px 0 6px;font-size:1.32rem}
+ .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+ figure{margin:18px 0 0}figure img,figure video{width:100%;display:block}figcaption{font-size:.86rem;color:#b1bbc5;margin-top:6px}.resource-links{margin-top:32px}
+ </style><link rel="stylesheet" href="../ivory.css"></head>
 <body>
   <main class="article-shell simple-project">
-    <nav class="article-nav"><a class="back-link" href="../index.html">Back to selected work</a></nav>
-    <div class="project-graphic" aria-hidden="true"><strong>VLA + RL</strong><span>Household manipulation</span></div>
-    <header class="project-heading">
-      <p class="eyebrow">Household manipulation · Work in Progress</p>
-      <h1>VLA-RL — Residual Robot Learning</h1>
-      <p class="lede">Residual TD3 control over a frozen SmolVLA policy in RoboCasa, starting with CloseFridge and validated integration checks.</p>
-    </header>
-    <article class="article-body">
-      <h2>Learning corrections to a base policy</h2>
-      <p>VLA-RL investigates residual reinforcement learning for household manipulation. A frozen SmolVLA vision-language-action policy supplies the base actions, while a TD3 learner adds bounded arm corrections. The current implementation starts with the RoboCasa CloseFridge task.</p>
-      <h2>Keeping the control interface explicit</h2>
-      <p>The residual learner observes robot proprioception, pending base-policy actions, and the position within the action chunk. Images remain on the SmolVLA path. Base motion, control mode, and gripper commands remain unchanged while the residual wrapper constrains arm corrections.</p>
-      <h2>Integration milestone and next steps</h2>
-      <p>The current milestone includes live reward validation, zero-residual trajectory equivalence checks, and a short TD3 training smoke run. These checks establish integration behavior, not task competence or improved success rates. Evaluation under environmental changes and additional household tasks remain part of the broader study.</p>
-      <section class="resource-box" aria-labelledby="project-source"><h2 id="project-source">Source code</h2><div class="resource-links"><a class="button" href="https://github.com/Jvbdai/VLA-RL" target="_blank" rel="noopener noreferrer">View repository on GitHub</a></div></section>
-      <section class="skills-tested" aria-labelledby="project-skills">
-        <h2 id="project-skills">Skills tested</h2>
-        <div class="skill-list"><span class="skill-pill">Python</span><span class="skill-pill">RoboCasa</span><span class="skill-pill">SmolVLA</span><span class="skill-pill">TD3</span><span class="skill-pill">Stable-Baselines3</span><span class="skill-pill">Reinforcement learning</span></div>
-      </section>
-    </article>
-  </main>
-</body>
-</html>
+    <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav><header class="project-heading"><p class="eyebrow">Robot learning · UMass Amherst</p><h1>VLA + RL</h1><p class="lede">A robot can find the fridge, reach the door and start pushing, then stop just short of closing it. We wanted to fix that last bit of motion without retraining the entire robot.</p></header><article class="article-body"><h2>Learning the last few inches</h2>
+ <p>SmolVLA turns camera images and a written instruction into movement. We left that model unchanged and trained a small second controller to adjust the arm as it moved.</p>
+ <h2>Watch the robot try it</h2>
+ <p>In these RoboCasa simulations, the robot has to lift a toaster oven door from underneath. A slight change in the angle of contact can make the arm slip.</p>
+ <div class="clips"><figure><video controls muted playsinline preload="metadata" aria-label="Original SmolVLA" src="../frozen-smolvla.mp4"></video><figcaption>Original SmolVLA</figcaption></figure><figure><video controls muted playsinline preload="metadata" aria-label="With learned corrections (TD3)" src="../nominal-td3.mp4"></video><figcaption>With learned corrections (TD3)</figcaption></figure></div>
+ <h2>What helped on the fridge?</h2>
+ <p>We noticed a pause before a person stepped in to help a stalled robot. When we trained on those demonstrations, the robot learned to pause, too. We cut the 15 frames before each intervention so the model could learn from the correction.</p>
+ <p>Across 30 trials in unfamiliar simulated kitchens, the controller trained on cleaned demonstrations closed the fridge <strong>83.3% of the time</strong>. The reinforcement learning controller (TD3) reached 46.7%.</p><div class="resource-links"><a class="button" href="../vla.pdf">Read paper ↗</a><a class="button" href="https://github.com/Jvbdai/VLA-RL">GitHub ↗</a></div></article></main></body></html>

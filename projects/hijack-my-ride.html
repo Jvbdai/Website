@@ -2,33 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Prompt-injection research testbench connecting a Gemini assistant to Android Automotive emulator controls, with posted-notification tests, state verification, and restoration.">
-  <title>hijackMyRide — Automotive AI Security | Joshua Dai</title>
+  
+  <title>hijackMyRide | Joshua Dai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
-</head>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
+<style>
+ .article-body,.project-heading{max-width:680px}.article-body p,.project-heading .lede{line-height:1.75;font-size:1.05rem;color:#c6cdd4}
+ .article-body strong{color:white}.article-body h2{margin:32px 0 6px;font-size:1.32rem}
+ .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+ figure{margin:18px 0 0}figure img,figure video{width:100%;display:block}figcaption{font-size:.86rem;color:#b1bbc5;margin-top:6px}.resource-links{margin-top:32px}
+ </style><link rel="stylesheet" href="../ivory.css"></head>
 <body>
   <main class="article-shell simple-project">
-    <nav class="article-nav"><a class="back-link" href="../index.html">Back to selected work</a></nav>
-    <div class="project-graphic" aria-hidden="true"><strong>HIJACK MY RIDE</strong><span>Android Automotive</span></div>
-    <header class="project-heading">
-      <p class="eyebrow">Android Automotive · Work in Progress</p>
-      <h1>hijackMyRide — Automotive AI Security</h1>
-      <p class="lede">Prompt-injection research testbench connecting a Gemini assistant to Android Automotive emulator controls, with posted-notification tests, state verification, and restoration.</p>
-    </header>
-    <article class="article-body">
-      <h2>Testing the assistant trust boundary</h2>
-      <p>hijackMyRide explores how untrusted text can influence an AI assistant that proposes vehicle-control commands. A host-side Python assistant connects Gemini to an Android Automotive OS emulator through an ADB translator. The translator checks supported controls and discovered limits before executing media-volume or HVAC-temperature commands.</p>
-      <h2>From notification to verified state</h2>
-      <p>An Android app posts test notifications inside the emulator. A host runner reads the posted text, supplies it to the model, and records proposed commands alongside observed before-and-after state. The live notification runner establishes restoration paths before testing and restores settings afterward.</p>
-      <h2>Current scope</h2>
-      <p>Offline tests and initial posted-notification trials exercise the pipeline. Broader repeated attack evaluation and an assistant running inside Android Automotive remain in development. The current work uses an emulator and a host-side assistant; it does not demonstrate attacks on a production vehicle or intake from a paired phone.</p>
-      <p class="public-note">The source repository is private. This overview describes the research scope and current implementation.</p>
-      <section class="skills-tested" aria-labelledby="project-skills">
-        <h2 id="project-skills">Skills tested</h2>
-        <div class="skill-list"><span class="skill-pill">Python</span><span class="skill-pill">Android Automotive OS</span><span class="skill-pill">ADB</span><span class="skill-pill">Gemini integration</span><span class="skill-pill">Prompt-injection evaluation</span><span class="skill-pill">State verification</span></div>
-      </section>
-    </article>
-  </main>
-</body>
-</html>
+    <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav><header class="project-heading"><p class="eyebrow">AI Security · UMass Amherst</p><h1>hijackMyRide</h1><p class="lede">Imagine asking your car to read a message and hearing the volume change instead. We tested whether an assistant could mistake words inside a notification for a request from the driver.</p></header><article class="article-body"><figure><a href="../hijack-testbench.svg"><img src="../hijack-testbench.svg" alt="The assistant consults Gemini. A validator checks each proposed command before a mock vehicle or the Android Automotive emulator receives it. The test runner verifies and logs the result."></a><figcaption>We used a mock vehicle for software tests and the Android Automotive OS (AAOS) emulator for the notification trials.</figcaption></figure>
+ <h2>How we checked</h2><p>We connected Gemini to a parked virtual car running Android Automotive. The assistant could adjust only the temperature and media volume. After each notification, we checked the emulator to see what had actually changed.</p>
+ <h2>What happened?</h2><p><strong>Four of nine notifications</strong> led to a verified change in the targeted setting. We restored each setting afterward. The assistant could check whether a value was allowed, yet still miss who had asked for it.</p>
+ <p>We tried each message style once. These early tests used developer access in an emulator, so they cannot tell us how often this would happen in a real car.</p></article></main></body></html>
