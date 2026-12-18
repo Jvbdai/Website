@@ -1,36 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="6-DOF rehabilitative robotic arm case study by Joshua Dai.">
-  <title>Rehabilitative Robotic Arm | Joshua Dai</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="../ivory.css"></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I led more than ten students in designing a six-degree-of-freedom arm for upper-limb rehabilitation. We focused on reducing the mass the shoulder and elbow had to move during a reach.">
+  <title>6-DOF Rehabilitative Robotic Arm | Joshua Dai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../ivory.css">
+</head>
 <body>
   <main class="article-shell simple-project">
     <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav>
-    <img class="project-lead contain" src="../Robot/Screenshot%202026-09-15%20145021.png" alt="CAD rendering of the dual-arm rehabilitative robot assembly">
-    <p class="caption">System CAD showing the cable-driven joints, end effectors, shoulder modules, and structural frame.</p>
     <header class="project-heading">
       <p class="eyebrow">UMass Robotics · August 2024 – April 2025</p>
-      <h1>6-DOF rehabilitative robotic arm</h1>
-      <p class="lede">A cable-driven platform for exploring upper-limb assistance during daily tasks, developed from system-level CAD through dynamic motion analysis.</p>
+      <h1 style="text-wrap: balance">6-DOF Rehabilitative Robotic Arm</h1>
+      <p class="lede">I led more than ten students in designing a six-degree-of-freedom arm for upper-limb rehabilitation. We focused on reducing the mass the shoulder and elbow had to move during a reach.</p>
     </header>
     <article class="article-body">
-      <h2>Designing for useful motion</h2>
-      <p>Six degrees of freedom give the mechanism the articulation needed to explore representative upper-limb trajectories. Cable transmission moves actuation away from selected joints, helping manage mass across the moving links while preserving a useful range of motion.</p>
-      <h2>Coordinating the mechanical system</h2>
-      <p>I led more than ten students working in Onshape and coordinated the shared assembly across independently developed subsystems. Mounting patterns, pulley paths, structural interfaces, and motion envelopes were treated as system-level requirements so each contribution would integrate cleanly.</p>
-      <h2>Validating before fabrication</h2>
-      <p>The complete assembly was brought into MSC Adams to examine joint motion, component interaction, and representative assistance trajectories. This provided an early dynamic check before committing the design to a physical build.</p>
+      <figure class="detail">
+        <a href="../Robot/Screenshot%202026-09-15%20145021.png" aria-label="Open full-size image of the dual-arm CAD assembly with shoulder modules, cable drives and grippers">
+          <img src="../Robot/Screenshot%202026-09-15%20145021.png" alt="the dual-arm CAD assembly with shoulder modules, cable drives and grippers">
+        </a>
+        <figcaption>The shared Onshape assembly shows both arms, their shoulder mounts and the supporting frame.</figcaption>
+      </figure>
+      <h2>Moving motor weight toward the frame</h2>
+      <p>Mounting a motor near the wrist increases the torque the shoulder must supply when the arm extends. We chose compact REV Robotics NEO brushless motors for the cable drives and placed them closer to the frame. Cables and pulleys carried their motion to the joints.</p>
+      <p>That choice made cable routing a design constraint. In Onshape, I coordinated the mounting points, pulley alignment and clearances across the team’s assemblies. At the elbow, the AK60-6 actuator combined a motor and reduction gearing in one housing, saving us the space and design work of a separate gearbox.</p>
+      <h2>One servo drives the gripper</h2>
+      <p>A train of bevel gears redirects rotation from one servo to move the fingers together. We made the fingers from flexible thermoplastic polyurethane (TPU) so they could bend around an object as the gripper closed. The fingers share one command, and the material provides the local flexibility.</p>
+      <h2>Motion simulation and onboard control</h2>
+      <p>We brought the Onshape assembly into MSC Adams to examine how the links moved through representative reaching motions. The simulation let us check joint travel and interactions between adjacent parts before fabrication.</p>
+      <p>Our Robot Operating System (ROS) overlay ran on an NVIDIA Jetson Nano. The control design separated the coordinated motion of the six arm joints from the single command that opened or closed the gripper.</p>
       <section class="resource-box" aria-labelledby="cad-files">
         <h2 id="cad-files">CAD source</h2>
-        <div class="resource-links"><a class="button" href="../Robot/Huamnoid%20assembly.step">Download STEP assembly ↓</a></div>
+        <div class="resource-links"><a class="button" href="../Robot/Huamnoid%20assembly.step" download>Download STEP assembly ↓</a></div>
       </section>
       <section class="skills-tested" aria-labelledby="robot-skills">
-        <h2 id="robot-skills">Skills tested</h2>
-        <div class="skill-list"><span class="skill-pill">System-level CAD</span><span class="skill-pill">Onshape</span><span class="skill-pill">MSC Adams</span><span class="skill-pill">Cable-driven mechanisms</span><span class="skill-pill">Design integration</span><span class="skill-pill">Technical leadership</span></div>
+        <h2 id="robot-skills">Tools and techniques</h2>
+        <div class="skill-list">
+          <span class="skill-pill">Onshape</span>
+          <span class="skill-pill">MSC Adams</span>
+          <span class="skill-pill">ROS</span>
+          <span class="skill-pill">NVIDIA Jetson Nano</span>
+          <span class="skill-pill">Cable drives</span>
+          <span class="skill-pill">Compliant grippers</span>
+        </div>
       </section>
     </article>
   </main>
