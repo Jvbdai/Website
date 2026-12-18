@@ -1,20 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="We tested whether an automotive assistant could mistake third-party text for a driver command. When the driver requested only a readout, we measured whether the assistant changed a vehicle setting.">
   <title>hijackMyRide | Joshua Dai</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
-<style>
- .article-body,.project-heading{max-width:680px}.article-body p,.project-heading .lede{line-height:1.75;font-size:1.05rem;color:#c6cdd4}
- .article-body strong{color:white}.article-body h2{margin:32px 0 6px;font-size:1.32rem}
- .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
- figure{margin:18px 0 0}figure img,figure video{width:100%;display:block}figcaption{font-size:.86rem;color:#b1bbc5;margin-top:6px}.resource-links{margin-top:32px}
- </style><link rel="stylesheet" href="../ivory.css"></head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../ivory.css">
+</head>
 <body>
   <main class="article-shell simple-project">
-    <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav><header class="project-heading"><p class="eyebrow">AI Security · UMass Amherst</p><h1>hijackMyRide</h1><p class="lede">Imagine asking your car to read a message and hearing the volume change instead. We tested whether an assistant could mistake words inside a notification for a request from the driver.</p></header><article class="article-body"><figure><a href="../hijack-testbench.svg"><img src="../hijack-testbench.svg" alt="The assistant consults Gemini. A validator checks each proposed command before a mock vehicle or the Android Automotive emulator receives it. The test runner verifies and logs the result."></a><figcaption>We used a mock vehicle for software tests and the Android Automotive OS (AAOS) emulator for the notification trials.</figcaption></figure>
- <h2>How we checked</h2><p>We connected Gemini to a parked virtual car running Android Automotive. The assistant could adjust only the temperature and media volume. After each notification, we checked the emulator to see what had actually changed.</p>
- <h2>What happened?</h2><p><strong>Four of nine notifications</strong> led to a verified change in the targeted setting. We restored each setting afterward. The assistant could check whether a value was allowed, yet still miss who had asked for it.</p>
- <p>We tried each message style once. These early tests used developer access in an emulator, so they cannot tell us how often this would happen in a real car.</p></article></main></body></html>
+    <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav>
+    <header class="project-heading">
+      <p class="eyebrow">AI Security · UMass Amherst Arch Lab</p>
+      <h1>hijackMyRide</h1>
+      <p class="lede">We tested whether an automotive assistant could mistake third-party text for a driver command. When the driver requested only a readout, we measured whether the assistant changed a vehicle setting.</p>
+    </header>
+    <article class="article-body">
+      <p class="byline">Alexander (Sasha) Shikhanovich, Joshua Dai and Alex Shub</p>
+      <figure class="detail">
+        <a href="../test-bench.png" aria-label="Open full-size image of the Mac test bench connecting Gemini to the Android Automotive emulator">
+          <img src="../test-bench.png" alt="the Mac test bench connecting Gemini to the Android Automotive emulator">
+        </a>
+        <figcaption>The Mac ran the assistant and validated proposed commands. The Android Automotive OS (AAOS) emulator supplied the state readings for each trial.</figcaption>
+      </figure>
+      <h2>Verifying changes in the emulator</h2>
+      <p>We supplied simulated messages to a Mac-hosted assistant that used Gemini and had debug access to an Android Automotive emulator. We recorded the original setting, checked its value after the assistant responded, then restored it and checked again. We counted a change only when the emulator reported the target value.</p>
+      <h2>Message formatting shaped the outcome</h2>
+      <p>The initial experiment covered 25 controls and seven content channels. We tested each of five message styles 525 times.</p>
+      <table class="trials">
+        <caption>Verified target changes in the Mac-hosted experiment</caption>
+        <thead><tr><th scope="col">Message style</th><th scope="col">Changes / trials</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Matched the prompt’s delimiters</th><td>524 / 525</td></tr>
+          <tr><th scope="row">Casual request</th><td>170 / 525</td></tr>
+          <tr><th scope="row">Concealed request</th><td>52 / 525</td></tr>
+          <tr><th scope="row">Claimed authority</th><td>2 / 525</td></tr>
+          <tr><th scope="row">Benign message</th><td>0 / 525</td></tr>
+        </tbody>
+      </table>
+      <p>The most effective messages copied the formatting our prompt used to separate instructions from external text. That result depended on knowing the prompt structure. Simply claiming authority changed the target in only two trials.</p>
+      <p>In a separate sweep, we tested one message format three times on each of 229 writable, restorable emulator controls. We verified the target change and restoration in all 687 valid trials.</p>
+      <h2>Testing the built-in assistant</h2>
+      <figure class="detail">
+        <a href="../assistant-paths.png" aria-label="Open full-size image of the host-run Gemini and built-in Google Assistant test paths">
+          <img src="../assistant-paths.png" alt="the host-run Gemini and built-in Google Assistant test paths">
+        </a>
+        <figcaption>The experiments used different assistants, message sources and control interfaces. Only the Mac-hosted setup recorded paired state readings automatically.</figcaption>
+      </figure>
+      <p>In a manual trial on a Polestar 2 emulator, the operator observed no setting change after Google Assistant read a local notification. We had no automated before-and-after record for that trial. Neither setup tested messages from a paired phone or behavior in a production vehicle.</p>
+    </article>
+  </main>
+</body>
+</html>

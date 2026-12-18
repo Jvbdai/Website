@@ -1,21 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>PCB Inspection | Joshua Dai</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
-<style>
- .article-body,.project-heading{max-width:680px}.article-body p,.project-heading .lede{line-height:1.75;font-size:1.05rem;color:#c6cdd4}
- .article-body strong{color:white}.article-body h2{margin:32px 0 6px;font-size:1.32rem}
- .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
- figure{margin:18px 0 0}figure img,figure video{width:100%;display:block}figcaption{font-size:.86rem;color:#b1bbc5;margin-top:6px}.resource-links{margin-top:32px}
- </style><link rel="stylesheet" href="../ivory.css"></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="We built a bare-board inspection system on a $10 ESP32-S3 microcontroller. Comparing each board with a defect-free reference let us focus the neural network on areas where the copper patterns differed.">
+  <title>PCB Defect Detection | Joshua Dai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../ivory.css">
+</head>
 <body>
   <main class="article-shell simple-project">
-    <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav><header class="project-heading"><p class="eyebrow">Embedded ML · UMass Amherst</p><h1>PCB Inspection</h1><p class="lede">A broken copper trace is easiest to fix before anyone solders parts onto the board. Could we spot it at a workbench with a phone and a $10 chip?</p></header><article class="article-body"><figure><img src="../key_board06_test1.jpg" alt="Example PCB with red boxes around defects"><figcaption>Red boxes mark defects on a test board.</figcaption></figure>
- <h2>Start with a good board</h2><p>We lined up a phone photo with an image of a good board. Most of the copper traces matched, so we could skip large parts of the image.</p>
- <p>The ESP32-S3 split the image into 25 overlapping tiles. A simple pixel comparison sent only suspicious tiles to a small neural network. On clean boards, the network checked about eight tiles on average.</p>
- <h2>What changed on the workbench?</h2>
- <p>The system caught <strong>29 of 37 defects</strong> in phone photos of boards it had never seen. It also raised about seven times as many false alarms as it did on dataset images. Glare and small shifts in alignment made intact traces look damaged.</p><div class="resource-links"><a class="button" href="../pcb.pdf">Read paper ↗</a><a class="button" href="https://github.com/vsubacius/PCBerrorDetection">GitHub ↗</a></div></article></main></body></html>
+    <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav>
+    <header class="project-heading">
+      <p class="eyebrow">Embedded ML · UMass Amherst</p>
+      <h1>PCB Defect Detection</h1>
+      <p class="lede">We built a bare-board inspection system on a $10 ESP32-S3 microcontroller. Comparing each board with a defect-free reference let us focus the neural network on areas where the copper patterns differed.</p>
+    </header>
+    <article class="article-body">
+      <figure class="detail">
+        <a href="../stand.png" aria-label="Open full-size image of the Seeed XIAO ESP32-S3 Sense centered in the orange camera stand">
+          <img src="../stand.png" alt="the Seeed XIAO ESP32-S3 Sense centered in the orange camera stand">
+        </a>
+        <figcaption>CAD rendering of our fifth stand design. The XIAO sits in the central holder with its camera facing the work surface.</figcaption>
+      </figure>
+      <h2>PCB inspection</h2>
+      <p>We designed a stand for the XIAO camera module. For the reported tests, we sent phone photographs of printed board images over Wi-Fi and ran the inspection on the ESP32-S3.</p>
+      <figure class="detail">
+        <a href="../key_board06_test1.jpg" aria-label="Open full-size image of PKU board 06 with a grid and labeled defects">
+          <img src="../key_board06_test1.jpg" alt="PKU board 06 with a grid and labeled defects">
+        </a>
+        <figcaption>PKU board 06. Red boxes mark known defects used to score the detector. The grid outlines the inspection regions.</figcaption>
+      </figure>
+      <h2>Fitting the model into memory</h2>
+      <p>A full-resolution comparison exceeded the chip’s working memory. We aligned each image with its reference and divided it into 25 overlapping tiles. A pixel comparison filtered out close matches, leaving an average of 7.5 tiles to classify on clean boards.</p>
+      <p>We quantized the convolutional neural network to use 8-bit integers (INT8). The chip matched the desktop INT8 model’s decisions while using <strong>205 KB of SRAM</strong>. Classification took <strong>18.4 ms per tile</strong>, excluding image capture and alignment.</p>
+      <h2>Performance on handheld photos</h2>
+      <p>The detector found <strong>29 of 37 defects</strong> in phone photos of boards excluded from training. False alarms rose roughly sevenfold compared with the dataset images. Glare and small alignment errors made intact traces look different from the reference.</p>
+      <div class="resource-links">
+        <a class="button" href="../pcb.pdf">Read the paper ↗</a>
+        <a class="button" href="https://github.com/vsubacius/PCBerrorDetection">View source on GitHub ↗</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
