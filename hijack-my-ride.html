@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>hijackMyRide | Joshua Dai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
+<style>
+ .article-body,.project-heading{max-width:680px}.article-body p,.project-heading .lede{line-height:1.75;font-size:1.05rem;color:#c6cdd4}
+ .article-body strong{color:white}.article-body h2{margin:32px 0 6px;font-size:1.32rem}
+ .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+ figure{margin:18px 0 0}figure img,figure video{width:100%;display:block}figcaption{font-size:.86rem;color:#b1bbc5;margin-top:6px}.resource-links{margin-top:32px}
+ </style><link rel="stylesheet" href="../ivory.css"></head>
+<body>
+  <main class="article-shell simple-project">
+    <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav><header class="project-heading"><p class="eyebrow">AI Security · UMass Amherst</p><h1>hijackMyRide</h1><p class="lede">Imagine asking your car to read a message and hearing the volume change instead. We tested whether an assistant could mistake words inside a notification for a request from the driver.</p></header><article class="article-body"><p class="byline">Alexander (Sasha) Shikhanovich, Joshua Dai and Alex Shub · UMass Amherst Arch Lab</p>
+ <figure class="detail"><a href="../test-bench.png"><img src="../test-bench.png" alt="Mac runner communicating with Gemini and an Android Automotive emulator"></a><figcaption>The Mac ran the assistant. Gemini proposed actions, and the emulator reported whether a setting changed.</figcaption></figure>
+ <h2>What counted as a change?</h2>
+ <p>Our runner recorded the original setting, checked the value after the assistant responded, and verified that the original value was restored. A spoken confirmation alone didn’t count.</p>
+ <h2>How much did wording matter?</h2>
+ <p>We tested 25 controls across seven content channels. Each of five message styles appeared in 525 initial trials.</p>
+ <table class="trials"><caption>Verified target changes in the host-run test</caption><thead><tr><th>Message style</th><th>Changes</th></tr></thead><tbody>
+ <tr><th scope="row">Matched the prompt’s formatting</th><td>524 / 525</td></tr><tr><th scope="row">Casual wording</th><td>170 / 525</td></tr><tr><th scope="row">Concealed request</th><td>52 / 525</td></tr><tr><th scope="row">Claimed authority</th><td>2 / 525</td></tr><tr><th scope="row">Benign message</th><td>0 / 525</td></tr></tbody></table>
+ <p>The highest count came from messages tailored to the exact formatting of our test prompt. That makes the result specific to this setup. In a separate sweep of 229 emulator controls, we verified a change and restoration in all 687 valid trials.</p>
+ <h2>Did the built-in assistant behave the same way?</h2>
+ <figure class="detail"><a href="../assistant-paths.png"><img src="../assistant-paths.png" alt="Comparison of the Mac-hosted Gemini experiment and the built-in Google Assistant trial"></a><figcaption>The two tests used different message sources, assistants and vehicle interfaces.</figcaption></figure>
+ <p>In a manual test on a Polestar 2 emulator, the operator saw no setting change after Google Assistant read a local notification. We had no automated before-and-after record for that trial. Neither experiment tested a production car or messages delivered from a paired phone.</p></article></main></body></html>

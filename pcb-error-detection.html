@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>PCB Defect Detection | Joshua Dai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
+<style>
+ .article-body,.project-heading{max-width:680px}.article-body p,.project-heading .lede{line-height:1.75;font-size:1.05rem;color:#c6cdd4}
+ .article-body strong{color:white}.article-body h2{margin:32px 0 6px;font-size:1.32rem}
+ .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+ figure{margin:18px 0 0}figure img,figure video{width:100%;display:block}figcaption{font-size:.86rem;color:#b1bbc5;margin-top:6px}.resource-links{margin-top:32px}
+ </style><link rel="stylesheet" href="../ivory.css"></head>
+<body>
+  <main class="article-shell simple-project">
+    <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav><header class="project-heading"><p class="eyebrow">Embedded ML · UMass Amherst</p><h1>PCB Defect Detection</h1><p class="lede">A broken copper trace is easiest to fix before anyone solders parts onto the board. Could we spot it at a workbench with a phone and a $10 chip?</p></header><article class="article-body"><figure class="detail"><a href="../stand.png"><img src="../stand.png" alt="Top view of the XIAO ESP32-S3 Sense seated in the central mount"></a><figcaption>Our version 5 camera stand with the Seeed Studio XIAO ESP32-S3 Sense centered in the holder. The gold pads face up and the camera faces the work surface below.</figcaption></figure>
+ <p>We designed the stand for the board camera. For the evaluation reported here, we sent phone photographs to the ESP32-S3 over Wi-Fi and ran the classifier on the chip.</p>
+ <h2>PCB inspection</h2>
+ <figure class="detail"><a href="../key_board06_test1.jpg"><img src="../key_board06_test1.jpg" alt="Test board 06 with defects marked by red boxes and a grid over the copper traces"></a><figcaption>Board 06 from the PKU dataset. Red boxes mark known defects. The grid shows how the board was divided for inspection.</figcaption></figure>
+ <h2>Start with a good board</h2><p>We lined up a phone photo with an image of a good board. Most of the copper traces matched, so we could skip large parts of the image.</p>
+ <p>The ESP32-S3 split the image into 25 overlapping tiles. A simple pixel comparison sent only suspicious tiles to a small neural network. On clean boards, the network checked about eight tiles on average.</p>
+ <h2>What changed on the workbench?</h2>
+ <p>The system caught <strong>29 of 37 defects</strong> in phone photos of boards it had never seen. It also raised about seven times as many false alarms as it did on dataset images. Glare and small shifts in alignment made intact traces look damaged.</p><div class="resource-links"><a class="button" href="../pcb.pdf">Read paper ↗</a><a class="button" href="https://github.com/vsubacius/PCBerrorDetection">GitHub ↗</a></div></article></main></body></html>

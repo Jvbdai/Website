@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="6-DOF rehabilitative robotic arm case study by Joshua Dai.">
+  <title>Rehabilitative Robotic Arm | Joshua Dai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../ivory.css"></head>
+<body>
+  <main class="article-shell simple-project">
+    <nav class="article-nav"><a class="back-link" href="../index.html#projects-title">← Back to projects</a></nav>
+    <img class="project-lead contain" src="../Robot/Screenshot%202026-09-15%20145021.png" alt="CAD rendering of the dual-arm rehabilitative robot assembly">
+    <p class="caption">System CAD showing the cable-driven joints, end effectors, shoulder modules, and structural frame.</p>
+    <header class="project-heading">
+      <p class="eyebrow">UMass Robotics · August 2024 – April 2025</p>
+      <h1>6-DOF rehabilitative robotic arm</h1>
+      <p class="lede">I led a team of more than ten students designing a cable-driven arm for upper-limb rehabilitation. Our goal was to guide everyday reaching motions while keeping the moving links light.</p>
+    </header>
+    <article class="article-body">
+      
+   <h2>Where the motors sit matters</h2>
+   <p>A motor near the hand adds weight that the elbow and shoulder have to move every time the arm reaches forward. Routing cables through pulleys let us place some motors closer to the frame and transmit motion to the joints.</p>
+   <p>We used <strong>REV Robotics NEO brushless motors</strong> for the cable drives. Their compact size let us group the motors near the frame, where the structure could carry their weight. The cables carried the motion out to the arm.</p>
+   <p>At the elbow, we chose the <strong>AK60-6 actuator</strong>. Its motor and reduction gearing fit into a single joint assembly, so we could keep the elbow compact without designing a separate gearbox.</p>
+   <h2>One servo, flexible fingers</h2>
+   <p>We made the gripper fingers from flexible thermoplastic polyurethane (TPU). When the fingers meet an object, they bend to follow its shape. A set of bevel gears redirects the rotation of a single servo to open and close the fingers together. That keeps the hand light and gives the controller just one gripper command to manage.</p>
+   <h2>From CAD to motion</h2>
+   <p><strong>Onshape.</strong> I coordinated the frame, shoulder, elbow and wrist models in one assembly. When a team changed a mount, we could check the pulley alignment and cable path alongside the adjacent links.</p>
+   <p><strong>MSC Adams.</strong> We brought the assembly into a multibody simulation to study joint motion through representative reaches. This let us examine how the links moved together before fabrication.</p>
+   <p><strong>NVIDIA Jetson Nano.</strong> Our Robot Operating System (ROS) overlay ran on the Jetson Nano. The control problem was to coordinate six joints along a single hand path while treating the gripper as one actuator.</p>
+   <section class="resource-box" aria-labelledby="cad-files">
+        <h2 id="cad-files">CAD source</h2>
+        <div class="resource-links"><a class="button" href="../Robot/Huamnoid%20assembly.step">Download STEP assembly ↓</a></div>
+      </section>
+      <section class="skills-tested" aria-labelledby="robot-skills">
+        <h2 id="robot-skills">Skills tested</h2>
+        <div class="skill-list"><span class="skill-pill">NVIDIA Jetson Nano</span><span class="skill-pill">ROS</span><span class="skill-pill">System-level CAD</span><span class="skill-pill">Onshape</span><span class="skill-pill">MSC Adams</span><span class="skill-pill">Cable-driven mechanisms</span><span class="skill-pill">Design integration</span><span class="skill-pill">Technical leadership</span></div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
